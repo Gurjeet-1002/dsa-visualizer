@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DSA Visualizer</title>
+    <meta name="description" content="Watch sorting algorithms and array problems run step by step, with the Python code highlighted line by line. Selection, bubble, insertion, merge and quick sort, plus a race between them." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <header class="top">
+      <a class="brand" href="./"><span class="dot"></span> DSA Visualizer</a>
+      <nav>
+        <a href="#visualizer">Visualizer</a>
+        <a href="#race">Race</a>
+        <a href="#compare">Compare</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow mono">&gt; python3 sorting_algorithms.py <span class="cursor"></span></p>
+        <h1>Watch the algorithms <span class="accent">think.</span></h1>
+        <p class="lede">Five sorting algorithms and three array problems from my DSA practice, played step by step. The bars move as the numbers do, and my Python code lights up line by line, so you can see exactly why each step happens.</p>
+      </section>
+
+      <!-- The visualizer -->
+      <section id="visualizer" class="viz">
+        <aside class="algos" id="algo-list" aria-label="Algorithms"></aside>
+
+        <div class="stage-col">
+          <div class="stage-head">
+            <div>
+              <h2 id="algo-name">Quick sort</h2>
+              <p id="algo-about" class="muted"></p>
+            </div>
+            <div class="facts" id="facts"></div>
+          </div>
+
+          <div class="stage" id="stage">
+            <div class="bars" id="bars"></div>
+            <div class="aux" id="aux" hidden></div>
+          </div>
+
+          <p class="note" id="note" aria-live="polite"></p>
+
+          <div class="player">
+            <div class="buttons">
+              <button id="btn-reset" title="Back to the start (Home)" aria-label="Back to the start">⏮</button>
+              <button id="btn-back" title="Step back (←)" aria-label="Step back">◀</button>
+              <button id="btn-play" class="play" title="Play / pause (Space)" aria-label="Play">▶</button>
+              <button id="btn-next" title="Step forward (→)" aria-label="Step forward">▶|</button>
+            </div>
+            <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Step" />
+            <span id="step-count" class="mono small"></span>
+          </div>
+
+          <div class="options">
+            <label class="opt">Speed <input id="speed" type="range" min="1" max="10" value="5" /></label>
+            <label class="opt" id="size-opt">Size <input id="size" type="range" min="5" max="40" value="14" /> <span id="size-val" class="mono">14</span></label>
+            <label class="opt" id="k-opt" hidden>k <input id="k" type="number" min="0" max="99" value="3" /></label>
+            <button id="btn-shuffle" class="ghost">New numbers ↻</button>
+            <form id="custom" class="custom"><input id="custom-input" type="text" placeholder="Your own: 5, 3, 8, 1" aria-label="Your own numbers" /><button class="ghost">Use</button></form>
+            <label class="opt sound"><input id="sound" type="checkbox" /> Sound</label>
+          </div>
+
+          <div class="legend mono">
+            <span><i class="c-compare"></i>comparing</span><span><i class="c-swap"></i>swap / place</span><span><i class="c-write"></i>write</span><span><i class="c-pivot"></i>pivot / min / key</span><span><i class="c-sorted"></i>done</span>
+          </div>
+        </div>
+
+        <div class="code-col">
+          <div class="code-card">
+            <div class="code-head mono"><span class="lights"><i></i><i></i><i></i></span><span id="code-file">quick_sort.py</span></div>
+            <pre class="code" id="code"></pre>
+          </div>
+          <div class="counters">
+            <div><span class="label">Comparisons</span><span class="v mono" id="c-cmp">0</span></div>
+            <div><span class="label">Swaps / writes</span><span class="v mono" id="c-swp">0</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The race -->
+      <section id="race" class="panel">
+        <div class="panel-head">
+          <div>
+            <h2><span class="num mono">01</span> The race</h2>
+            <p class="muted">All five sorts on the same numbers, one operation per tick. Who finishes first?</p>
+          </div>
+          <div class="race-controls">
+            <select id="race-kind" aria-label="Starting order">
+              <option value="random">Random</option>
+              <option value="nearly">Nearly sorted</option>
+              <option value="reversed">Reversed</option>
+              <option value="few">Few unique</option>
+            </select>
+            <button id="race-new" class="ghost">New numbers ↻</button>
+            <button id="race-go" class="go">Start race ▶</button>
+          </div>
+        </div>
+        <div class="race" id="race-lanes"></div>
+      </section>
+
+      <!-- The comparison table -->
+      <section id="compare" class="panel">
+        <div class="panel-head">
+          <div>
+            <h2><span class="num mono">02</span> Side by side</h2>
+            <p class="muted">How they scale, and what they cost. n is how many numbers there are.</p>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="compare-table"></table></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built by <a href="https://github.com/Gurjeet-1002">Gurjeet Singh</a> from my own DSA practice in Python. The page is plain HTML, CSS and JavaScript.</p>
+      <p class="muted small">Keys: Space to play or pause, ← → to step, Home to restart.</p>
+    </footer>
+
+    <script src="algorithms.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
